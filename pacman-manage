@@ -473,9 +473,9 @@ menu() {
 			option=$(list "Choose an action" "${optionsText[@]}")
 			echo ""
 			case ${options[$option]} in
-				all) fzfShow Qq Qi Rns;;
-				explicit) fzfShow Qqe Qi Rns;;
-				foreign) fzfShow Qqm Qi Rns;;
+				all) fzfShow Qq Qil Rns;;
+				explicit) fzfShow Qqe Qil Rns;;
+				foreign) fzfShow Qqm Qil Rns;;
 				back) menu main;;
 			esac
 			;;
