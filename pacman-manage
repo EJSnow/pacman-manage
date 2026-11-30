@@ -525,8 +525,10 @@ exec() {
 	case $command in
 		removeOrphans)
 			printf 'Remove all orphan dependencies\e[0m\n'
-			if pacman -Qdtq; then
-				pacman -Qdtq | pacman -Rns -
+			if pacman -Qdtq > /dev/null; then
+				orphans=$(pacman -Qdtq); orphans=$(echo $orphans)
+				echo "Orphans to be removed: $orphans"
+				yay -Rns $orphans
 				code=$?
 			else
 				echo "No orphaned dependencies found!"
@@ -562,6 +564,7 @@ exec() {
 			printf "yay $actionArg $packages\e[0m\n"
 			yay $actionArg $packages # I'm abusing Bash's default global variables so hard
 			code=$?
+			;;
 	esac
 	echo ""; printf '\e[1;32m\e[?25l'
 	[[ $code == 0 ]] && printf "Operation completed successfully.\e[0;1m\n" || printf "\e[33mOperation failed.\e[0;1m\n"
