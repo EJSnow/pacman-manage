@@ -339,13 +339,13 @@ menu() {
 	options=()
 	optionsText=()
 	option=
-	printf '\e[1m'; echo "Pacman Management"
+	printf '\e[1m'; echo "Pacman-manage"
 	printf '\e[0m'; echo "-----------------"
 	echo ""
 	case $type in
 		main)
-			options=("installed" "repos" "orphans" "cache" "exit")
-			optionsText=("➔ Show installed packages" "➔ Browse repositories/AUR" "➔ Manage orphaned dependencies" "➔ Clear Pacman cache" "✕ Exit")
+			options=("installed" "repos" "orphans" "cache" "version" "exit")
+			optionsText=("➔ Show installed packages" "➔ Browse repositories/AUR" "➔ Manage orphaned dependencies" "➔ Clear Pacman cache" "➔ About" "✕ Exit")
 			option=$(list "Choose an action" "${optionsText[@]}")
 			echo ""
 			case ${options[$option]} in
@@ -353,6 +353,7 @@ menu() {
 				repos) menu repos;;
 				orphans) menu orphans;;
 				cache) menu clearCache;;
+				version) menu version;;
 				exit) exit 0;
 			esac
 			;;
@@ -402,6 +403,17 @@ menu() {
 				back) menu main;;
 			esac
 			;;
+		version)
+			echo "Pacman-manage v1.0.0
+by EJSnow
+
+A TUI that provides convenient access to common package management
+operations on Arch Linux systems.
+"
+			printf '\e[1m'
+			read -p "Press Enter to return to menu. "
+			menu main
+		;;
 	esac
 }
 
